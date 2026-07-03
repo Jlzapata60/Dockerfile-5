@@ -7,18 +7,15 @@ RUN groupadd -r appgroup && \
 # Crear directorio de trabajo
 WORKDIR /app
 
-# Copiar archivos
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+# Copiar archivosFROM nginx:alpine
 
-COPY . .
+RUN addgroup -S appgroup && \
+    adduser -S appuser -G appgroup
 
-# Cambiar propietario de los archivos
-RUN chown -R appuser:appgroup /app
+COPY index.html /usr/share/nginx/html/
 
-# Cambiar al usuario no root
+RUN chown -R appuser:appgroup /usr/share/nginx/html
+
 USER appuser
 
-EXPOSE 5000
-
-CMD ["python", "app.py"]
+EXPOSE 8080
